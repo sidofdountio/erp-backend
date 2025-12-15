@@ -1,0 +1,53 @@
+server:
+  port: ${SERVER_PORT}
+spring:
+  application:
+    name: auth-service
+
+#  cloud:
+#    discovery:
+#      enabled: true
+#  autoconfigure:
+#    exclude:
+#      - org.springframework.cloud.autoconfigure.RefreshAutoConfiguration
+  profiles:
+    active: ${ACTIVE_PROFILE:dev}
+  datasource:
+    url: ${POSTGRES_URL}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    hikari:
+      connection-test-query: SELECT 1
+    jpa:
+      database: POSTGRESQL
+      open-in-view: false
+      database-platform: org.hibernate.dialect.PostgreSQL82Dialect
+      generate-ddl: false
+      show-sql: true
+      hibernate:
+        ddl-auto: update
+      properties:
+        default_schema: ${POSTGRES_DATABASE}
+        dialect: org.hibernate.dialect.PostgreSQL82Dialect
+        format_sql: true
+
+#eureka:
+#  instance:
+#    prefer-ip-address: true
+#  client:
+#    service-url:
+#      defaultZone: http://${USER_NAME}/${PASSWORD}@localhost:5002/eureka/
+
+
+keys:
+  private: ${PRIVATE_KEY}
+  public: ${PUBLIC_KEY}
+ui:
+  app:
+    url: ${UI_APP_URL}
+
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: trace

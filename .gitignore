@@ -1,0 +1,6 @@
+# Project exclude paths
+/config-server/target/
+/erp-discovery/target/
+/erp-resource-server/target/
+/seller/target/
+/shops/target/

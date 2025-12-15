@@ -1,0 +1,12 @@
+server:
+  port: 9011
+spring:
+  application:
+    name: erp-auth
+
+
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: trace
